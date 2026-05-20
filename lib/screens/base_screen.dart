@@ -14,7 +14,7 @@ class _BaseState extends State<Base> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Hoja de Vida"),
-        backgroundColor: Colors.teal,
+        backgroundColor: const Color.fromARGB(255, 55, 148, 139),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -28,7 +28,63 @@ class _BaseState extends State<Base> {
                 title: const Text("Información Personal"),
                 leading: const Icon(Icons.person),
                 trailing: const Icon(Icons.arrow_forward_ios_outlined),
-                onTap: () {},
+                onTap: () {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (r) {
+                      return Scaffold(
+                        appBar: AppBar(
+                          title: const Text("Información Personal"),
+                          backgroundColor: Colors.cyan,
+                          foregroundColor: Colors.white,
+                        ),
+                        body: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
+                            children: [
+                              const SizedBox(height: 20),
+                              const CircleAvatar(
+                                radius: 50,
+                                backgroundColor: Colors.cyan,
+                                child: Icon(
+                                  Icons.person,
+                                  size: 60,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              const Text(
+                                "Michel Yulieth Orejuela",
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                "Ingeniería de Sistemas",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontStyle: FontStyle.italic,
+                                  color: Colors.grey[700],
+                                ),
+                              ),
+                              const Divider(height: 40),
+                              const ListTile(
+                                leading: Icon(Icons.email, color: Colors.cyan),
+                                title: Text("Contacto"),
+                                subtitle: Text(
+                                  "michelerojuelamoreno19@gmail.com",
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
             ),
             Card(
